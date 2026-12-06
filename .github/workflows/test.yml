@@ -32,6 +32,7 @@ jobs:
           version: '2026.11.14'
           install: false
       - run: mise run test-tracking
+      - run: python tests/kp4-notification.py
       - name: Test published image
         if: github.event_name == 'workflow_dispatch'
         env:

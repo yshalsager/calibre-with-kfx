@@ -22,6 +22,7 @@ jobs:
           install: false
       - name: Update lockfile
         run: |
+          cp mise.tracking.lock "$RUNNER_TEMP/previous-mise.tracking.lock"
           mise trust mise.tracking.toml
           mise run update-versions
           mise run versions
@@ -31,4 +32,22 @@ jobs:
             git config user.name 'github-actions[bot]'
             git commit -m "chore: bump versions $(date -u +'%Y%m%d-%H%M')"
             git push origin master
+          fi
+      - name: Notify Telegram of Previewer changes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [[ -z "$TELEGRAM_BOT_TOKEN" || -z "$TELEGRAM_CHAT_ID" ]]; then
+            echo "::notice::Telegram secrets are not configured; skipping notification"
+            exit 0
+          fi
+          message=$(python scripts/kp4-notification.py "$RUNNER_TEMP/previous-mise.tracking.lock" mise.tracking.lock)
+          if [[ -n "$message" ]]; then
+            curl --fail --silent --show-error --max-time 20 --retry 3 --config - \
+              --data-urlencode "text=$message" \
+              --data-urlencode 'link_preview_options={"is_disabled":true}' > /dev/null <<EOF
+          url = "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage"
+          data-urlencode = "chat_id=${TELEGRAM_CHAT_ID}"
+          EOF
           fi

@@ -164,6 +164,8 @@ git diff -- mise.tracking.lock
 
 The weekly version workflow commits lockfile updates; matching pushes build, test, and publish both image variants without creating GitHub releases. Git tags and GitHub releases are created only by weekly scheduled or manual runs. Weekly builds also refresh signed apt dependencies, including copied graphics libraries, when tool versions have not changed. Publication is serialized; both images must pass before either is published, and the tested images are pushed without rebuilding.
 
+To receive Telegram notifications when the weekly/manual version update changes KP4’s version, installer ETag, or checksum, set the repository Actions secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Notifications are sent after the lockfile is pushed, with old/new versions and checksums, installer and release-notes URLs, and commit/workflow links; they do not indicate that the images have finished publishing. Missing secrets skip notification.
+
 A release uses a UTC `YYYYMMDD-HHMMSS` tag for full and `<version>-slim` for slim. Only a build of the current `master` head updates the moving `latest`, `full`, and `slim` aliases; older reruns can publish dated tags without rolling those aliases backward.
 
 Slim's manually copied GLVND and GBM libraries come from the same Debian builder. Their licenses and installed package versions are recorded under `/usr/local/share/doc/libglvnd/` and `/usr/local/share/doc/libgbm/`; include these files in security inventory rather than relying only on the runtime apt database. Other OS dependencies are also not individually locked.
