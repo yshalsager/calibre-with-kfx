@@ -17,7 +17,7 @@ url = "https://github.com/zacharydenton/boko/releases/download/v0.6.0/boko-x86_6
 url_api = "https://api.github.com/repos/zacharydenton/boko/releases/assets/708160824"
 
 [[tools.calibre]]
-version = "9.19.0"
+version = "9.20.0"
 backend = "github:kovidgoyal/calibre"
 specifiers = ["latest"]
 
@@ -25,17 +25,17 @@ specifiers = ["latest"]
 url = "https://download.calibre-ebook.com/{{ version }}/calibre-{{ version }}-x86_64.txz"
 
 [tools.calibre."platforms.linux-x64"]
-checksum = "sha256:35c1cbda1a2548aceeb89cb0a4be47a36025b5dc102ac046f7eaf98ba46a452d"
-url = "https://download.calibre-ebook.com/9.19.0/calibre-9.19.0-x86_64.txz"
-url_api = "https://download.calibre-ebook.com/9.19.0/calibre-9.19.0-x86_64.txz"
+checksum = "sha256:7627722d7357a35fa5bf5524ea5f9ae2f11a08b46a9ec58d3120aa6412fa700e"
+url = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0-x86_64.txz"
+url_api = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0-x86_64.txz"
 
 [[tools.kfx_input]]
-version = "2.34.2"
+version = "2.35.0"
 backend = "http:kfx-input"
 specifiers = ["latest"]
 
 [tools.kfx_input."platforms.linux-x64"]
-checksum = "sha256:338809c18e5f9bb721dc3570a64cf6f7add4a1711c8183e6179e90fcbadf3c1d"
+checksum = "sha256:a71af58e1e66f16f303e3ac5e0a1a080a7038a36ae9f1fec115f71ed0f906eab"
 url = "https://plugins.calibre-ebook.com/291290.zip"
 
 [[tools.kfx_output]]
@@ -62,7 +62,7 @@ url = "https://github.com/jloutsch/kfxgen/releases/download/v5.24.0/kfxgen-plugi
 url_api = "https://api.github.com/repos/jloutsch/kfxgen/releases/assets/733855109"
 
 [[tools.kp4]]
-version = "4.0.5+cf0a04a07c8d5d80685f1a604e11f2cc"
+version = "4.0.6+fe049a772a61d6ba1e7f4da62f8b70a1"
 backend = "http:kindle-previewer"
 specifiers = ["4"]
 
@@ -70,11 +70,11 @@ specifiers = ["4"]
 format = "raw"
 
 [tools.kp4."platforms.linux-x64"]
-checksum = "md5:cf0a04a07c8d5d80685f1a604e11f2cc"
+checksum = "md5:fe049a772a61d6ba1e7f4da62f8b70a1"
 url = "https://d3mb67z9ki82yk.cloudfront.net/KindlePreviewerSetup.exe"
 
 [[tools.wine]]
-version = "11.23~trixie-1"
+version = "12.0~rc1~trixie-1"
 backend = "http:wine-staging"
 specifiers = ["latest"]
 
@@ -82,5 +82,5 @@ specifiers = ["latest"]
 format = "raw"
 
 [tools.wine."platforms.linux-x64"]
-checksum = "sha256:91a8f2d74630457694d9fa32d2dc4684779b575476e4ce1124a8ee18b4d3c478"
-url = "https://dl.winehq.org/wine-builds/debian/pool/main/w/wine-staging/winehq-staging_11.23~trixie-1_amd64.deb"
+checksum = "sha256:40da5cd5fae7e65bc7c39d636fc72873b43e4d9230431fb4ba44f34a48ba5e16"
+url = "https://dl.winehq.org/wine-builds/debian/pool/main/w/wine-staging/winehq-staging_12.0~rc1~trixie-1_amd64.deb"
