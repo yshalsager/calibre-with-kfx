@@ -38,7 +38,7 @@ docker pull yshalsager/calibre-with-kfx
 | `latest`, `full`, `<version>` | `previewer` | Complete Calibre payload, all three KFX plugins, Boko, Wine and KP4 |
 | `slim`, `<version>-slim` | `kfxgen` | Headless Calibre, all three KFX plugins and Boko, without Wine/KP4 or speech synthesis |
 
-The slim image retains PDF conversion, fonts, Unicode support, dictionaries and hyphenation. It uses only the GLVND loader libraries needed by headless Qt, not the Mesa/LLVM driver stack. It keeps English and Arabic Chromium UI locales; this does not restrict book languages. It is not a desktop/GPU image and cannot use the Previewer backend.
+The slim image retains PDF conversion, fonts, Unicode support, dictionaries and hyphenation. It retains the lightweight graphics libraries needed by headless Qt, not the Mesa/LLVM driver stack. It keeps English and Arabic Chromium UI locales; this does not restrict book languages. It is not a desktop/GPU image and cannot use the Previewer backend.
 
 **Downstream applications must provide their own standalone Python.** Both variants retain Calibre's embedded Python, but no longer provide an application interpreter as part of their base-image contract. For `ebook-converter-bot`, copy a pinned official Python runtime from the same Debian trixie release before running its frozen uv sync. The bot also selects its own backends: changing the base image's `KFX_BACKEND` does not disable its Previewer routes.
 
@@ -166,10 +166,10 @@ The weekly version workflow commits lockfile updates; matching pushes build, tes
 
 A release uses a UTC `YYYYMMDD-HHMMSS` tag for full and `<version>-slim` for slim. Only a build of the current `master` head updates the moving `latest`, `full`, and `slim` aliases; older reruns can publish dated tags without rolling those aliases backward.
 
-Slim's manually copied GLVND libraries come from the same Debian builder. Their license and installed package versions are recorded under `/usr/local/share/doc/libglvnd/`; include these files in security inventory rather than relying only on the runtime apt database. Other OS dependencies are also not individually locked.
+Slim's manually copied GLVND and GBM libraries come from the same Debian builder. Their licenses and installed package versions are recorded under `/usr/local/share/doc/libglvnd/` and `/usr/local/share/doc/libgbm/`; include these files in security inventory rather than relying only on the runtime apt database. Other OS dependencies are also not individually locked.
 
 KP4 is tracked as `version+etag`: Amazon's release notes supply the advertised version, and a HEAD request detects Windows installer replacements. Amazon currently publishes only an MD5 for that installer; it is a content-change check, not strong authenticity verification. The build checks the extracted Windows package version against the advertised version and fails on a mismatch. Mutable vendor URLs can stop serving older locked artifacts.
 
 Boko's Linux amd64 release archive is checksum-verified and its version checked during the shared build, then copied into both variants. Boko is GPL-3.0-or-later; its license is included at `/usr/local/share/doc/boko/LICENSE`. Corresponding source is available as `source.tar.gz` in the [matching upstream release](https://github.com/zacharydenton/boko/releases); `/usr/local/share/doc/boko/SOURCE` records the exact source URL for the shipped version.
 
-KFX Output stays pinned at 2.22.0 while `patches/kfx-output-linux-kp4.patch` provides Linux KP4 support. Review the patch and conversion tests before changing that pin. Wine tracking pins the staging metapackage for Debian trixie, whose exact-version dependencies pin the amd64/i386 Wine packages. Apt verifies those dependencies against its signed repository metadata; their hashes and other OS dependencies are not individually recorded in the mise lockfile.
+Wine tracking pins the staging metapackage for Debian trixie, whose exact-version dependencies pin the amd64/i386 Wine packages. Apt verifies those dependencies against its signed repository metadata; their hashes and other OS dependencies are not individually recorded in the mise lockfile.

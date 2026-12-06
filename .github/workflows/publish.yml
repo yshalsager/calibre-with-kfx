@@ -12,7 +12,6 @@ on:
       - 'Dockerfile'
       - '.dockerignore'
       - 'scripts/download-locked.sh'
-      - 'patches/**'
       - 'entrypoint.sh'
       - 'test.sh'
       - 'tests/**'

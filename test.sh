@@ -10,8 +10,9 @@ case "$variant" in
         backends=(previewer kfxgen boko)
         ;;
     slim)
-        if command -v wine || command -v python3 || [[ -d /opt/kp4 || -d /home/calibre/.wine ]]; then
-            echo 'The slim image unexpectedly includes Wine, Previewer, or standalone Python' >&2
+        if command -v wine || command -v python3 || [[ -d /opt/kp4 || -d /home/calibre/.wine ]] \
+            || dpkg-query -W -f='${binary:Package}\n' | grep -Ei 'llvm|mesa'; then
+            echo 'The slim image unexpectedly includes Wine, Previewer, standalone Python, or Mesa/LLVM drivers' >&2
             exit 1
         fi
         [[ "${KFX_BACKEND:-}" == kfxgen ]]

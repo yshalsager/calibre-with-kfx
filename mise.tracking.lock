@@ -39,12 +39,12 @@ checksum = "sha256:a71af58e1e66f16f303e3ac5e0a1a080a7038a36ae9f1fec115f71ed0f906
 url = "https://plugins.calibre-ebook.com/291290.zip"
 
 [[tools.kfx_output]]
-version = "2.22.0"
+version = "2.23.0"
 backend = "http:kfx-output"
-specifiers = ["2.22.0"]
+specifiers = ["latest"]
 
 [tools.kfx_output."platforms.linux-x64"]
-checksum = "sha256:8202c723487be06a9461c2eb1c91984076c71935766303e65ae48933c2efb802"
+checksum = "sha256:b45692d2fc481ebe7c10c9c0952a75f6023230951f765c29d7b90ca959af29c7"
 url = "https://plugins.calibre-ebook.com/272407.zip"
 
 [[tools.kfxgen]]

@@ -39,11 +39,11 @@ url = 'https://plugins.calibre-ebook.com/291290.zip'
 version_list_url = 'https://plugins.calibre-ebook.com/'
 version_regex = '(?s)>KFX Input</a></h3>.*?<li>Version: <b>([0-9.]+)'
 
-# shortcut: pin KFX Output until upstream supports Linux KP4 and the patch is removed.
 [tools.kfx_output]
-version = '2.22.0'
+version = 'latest'
 url = 'https://plugins.calibre-ebook.com/272407.zip'
-checksum = 'sha256:8202c723487be06a9461c2eb1c91984076c71935766303e65ae48933c2efb802'
+version_list_url = 'https://plugins.calibre-ebook.com/'
+version_regex = '(?s)>KFX Output</a></h3>.*?<li>Version: <b>([0-9.]+)'
 
 [tools.kfxgen]
 version = 'latest'

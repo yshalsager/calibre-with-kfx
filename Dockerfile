@@ -8,8 +8,8 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates libx11-6 libxext6 libxrender1 libxi6 libxcursor1 libxinerama1 libxfixes3 \
-        libxdamage1 libxrandr2 libxtst6 libxkbcommon-x11-0 libxcomposite1 libxcb-cursor0 \
-        libfontconfig1 libnss3 libasound2t64 \
+        libxdamage1 libxrandr2 libxtst6 libxkbcommon-x11-0 libxkbfile1 libxcomposite1 libxcb-cursor0 libxcb-dri3-0 \
+        libdrm2 libfontconfig1 libnss3 libasound2t64 \
     && rm -rf /var/lib/apt/lists/*
 
 ARG USERNAME=calibre
@@ -27,8 +27,9 @@ WORKDIR /app
 
 FROM base AS build
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl xz-utils 7zip patch libegl1 libglx0 libopengl0 \
+    && apt-get install -y --no-install-recommends curl xz-utils 7zip libegl1 libglx0 libopengl0 \
     && dpkg-query -W libegl1 libglx0 libopengl0 libglvnd0 > /tmp/libglvnd-packages.txt \
+    && dpkg-query -W libgbm1 > /tmp/libgbm-packages.txt \
     && rm -rf /var/lib/apt/lists/*
 COPY --chmod=755 scripts/download-locked.sh /usr/local/bin/download-locked
 
@@ -42,27 +43,20 @@ RUN download-locked "$CALIBRE_URL" "$CALIBRE_CHECKSUM" /tmp/calibre.txz \
     && ebook-convert --version | grep -Fx "ebook-convert (calibre $CALIBRE_VERSION)" \
     && rm /tmp/calibre.txz
 
-# shortcut: pin KFX Output 2.22.0 until upstream ships Linux KP4 support.
 ARG KFX_OUTPUT_VERSION
 ARG KFX_OUTPUT_URL
 ARG KFX_OUTPUT_CHECKSUM
 ARG KFX_INPUT_VERSION
 ARG KFX_INPUT_URL
 ARG KFX_INPUT_CHECKSUM
-COPY --chown=$USERNAME:$USERNAME patches/kfx-output-linux-kp4.patch /tmp/kfx-output-linux-kp4.patch
 USER calibre
 RUN cd /home/"$USERNAME" \
     && download-locked "$KFX_OUTPUT_URL" "$KFX_OUTPUT_CHECKSUM" 272407.zip \
-    && 7z x -y -okfx-output 272407.zip \
-    && sed -i 's/\r$//' kfx-output/kfxlib/generate_kpf_{common,using_cli}.py \
-    && patch --directory=kfx-output --strip=1 --batch --fuzz=0 < /tmp/kfx-output-linux-kp4.patch \
-    && calibre-debug -c "import shutil; shutil.make_archive('kfx-output-patched', 'zip', 'kfx-output')" \
-    && calibre-customize -a kfx-output-patched.zip \
+    && calibre-customize -a 272407.zip \
     && download-locked "$KFX_INPUT_URL" "$KFX_INPUT_CHECKSUM" 291290.zip \
     && calibre-customize -a 291290.zip \
     && calibre-debug -c 'import sys; from calibre.customize.ui import find_plugin; actual = [".".join(map(str, find_plugin(name).version)) for name in ("KFX Input", "KFX Output")]; sys.exit(0 if actual == sys.argv[1:] else f"Plugin version mismatch: {actual} != {sys.argv[1:]}")' "$KFX_INPUT_VERSION" "$KFX_OUTPUT_VERSION" \
-    && rm 272407.zip 291290.zip kfx-output-patched.zip /tmp/kfx-output-linux-kp4.patch \
-    && rm -rf kfx-output
+    && rm 272407.zip 291290.zip
 
 ARG KFXGEN_VERSION
 ARG KFXGEN_URL
@@ -114,11 +108,14 @@ COPY --from=slim-build /opt/calibre /opt/calibre
 COPY --from=build /opt/boko/boko /usr/local/bin/boko
 COPY --from=build /opt/boko/LICENSE /opt/boko/SOURCE /usr/local/share/doc/boko/
 COPY --from=build --chown=$USERNAME:$USERNAME /home/$USERNAME/.config/calibre /home/$USERNAME/.config/calibre
-# Qt needs GLVND loaders even headlessly, but not the Mesa/LLVM drivers.
-COPY --from=build /usr/lib/x86_64-linux-gnu/libEGL.so.1* /usr/lib/x86_64-linux-gnu/libGLX.so.0* /usr/lib/x86_64-linux-gnu/libOpenGL.so.0* /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0* /usr/local/lib/
+# Qt needs GLVND and GBM loaders even headlessly, but not the Mesa/LLVM drivers.
+COPY --from=build /usr/lib/x86_64-linux-gnu/libEGL.so.1* /usr/lib/x86_64-linux-gnu/libGLX.so.0* \
+    /usr/lib/x86_64-linux-gnu/libOpenGL.so.0* /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0* \
+    /usr/lib/x86_64-linux-gnu/libgbm.so.1* /usr/local/lib/
 COPY --from=build /usr/share/doc/libegl1/copyright /tmp/libglvnd-packages.txt /usr/local/share/doc/libglvnd/
+COPY --from=build /usr/share/doc/libgbm1/copyright /tmp/libgbm-packages.txt /usr/local/share/doc/libgbm/
 RUN ldconfig && /opt/calibre/calibre_postinstall \
-    && calibre-debug -c 'from qt.core import QColor, QImage'
+    && calibre-debug -c 'from qt.core import QColor, QImage; from qt.webengine import QWebEnginePage'
 ENV KFX_BACKEND=kfxgen
 USER calibre
 
@@ -144,7 +141,8 @@ COPY --from=full-build /opt/kp4 /opt/kp4
 RUN /opt/calibre/calibre_postinstall
 ENV KP4_PATH=/opt/kp4/KindlePreviewerApp KFX_BACKEND=previewer
 USER calibre
-RUN wine --version | grep -Fx "wine-${WINE_VERSION%%~*} (Staging)" \
+RUN wine_version="${WINE_VERSION%~*}" \
+    && wine --version | grep -Fx "wine-${wine_version//\~/-} (Staging)" \
     && WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=mscoree,mshtml= wineboot --init \
     && wineserver -w \
     && WINEDEBUG=-all wine "$KP4_PATH/KindlePreviewerCLI.exe" --help | grep -F 'Kindle Previewer 4.'
