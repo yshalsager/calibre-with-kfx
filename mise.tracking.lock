@@ -74,7 +74,7 @@ checksum = "md5:fe049a772a61d6ba1e7f4da62f8b70a1"
 url = "https://d3mb67z9ki82yk.cloudfront.net/KindlePreviewerSetup.exe"
 
 [[tools.wine]]
-version = "12.0~rc1~trixie-1"
+version = "12.0~rc2~trixie-1"
 backend = "http:wine-staging"
 specifiers = ["latest"]
 
@@ -82,5 +82,5 @@ specifiers = ["latest"]
 format = "raw"
 
 [tools.wine."platforms.linux-x64"]
-checksum = "sha256:40da5cd5fae7e65bc7c39d636fc72873b43e4d9230431fb4ba44f34a48ba5e16"
-url = "https://dl.winehq.org/wine-builds/debian/pool/main/w/wine-staging/winehq-staging_12.0~rc1~trixie-1_amd64.deb"
+checksum = "sha256:38c939e62c85b9eb8ed204f83dc77a4b97ff51eeb1d131f60ca8e6e101b02103"
+url = "https://dl.winehq.org/wine-builds/debian/pool/main/w/wine-staging/winehq-staging_12.0~rc2~trixie-1_amd64.deb"
