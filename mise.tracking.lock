@@ -17,7 +17,7 @@ url = "https://github.com/zacharydenton/boko/releases/download/v0.6.0/boko-x86_6
 url_api = "https://api.github.com/repos/zacharydenton/boko/releases/assets/708160824"
 
 [[tools.calibre]]
-version = "9.20.0"
+version = "9.21.0"
 backend = "github:kovidgoyal/calibre"
 specifiers = ["latest"]
 
@@ -25,9 +25,9 @@ specifiers = ["latest"]
 url = "https://download.calibre-ebook.com/{{ version }}/calibre-{{ version }}-x86_64.txz"
 
 [tools.calibre."platforms.linux-x64"]
-checksum = "sha256:7627722d7357a35fa5bf5524ea5f9ae2f11a08b46a9ec58d3120aa6412fa700e"
-url = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0-x86_64.txz"
-url_api = "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0-x86_64.txz"
+checksum = "sha256:170e9d92f522a9fa0f9d4f66598d0431ebf5fed81c4874131117d132f2d470de"
+url = "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0-x86_64.txz"
+url_api = "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0-x86_64.txz"
 
 [[tools.kfx_input]]
 version = "2.35.0"
@@ -39,16 +39,16 @@ checksum = "sha256:a71af58e1e66f16f303e3ac5e0a1a080a7038a36ae9f1fec115f71ed0f906
 url = "https://plugins.calibre-ebook.com/291290.zip"
 
 [[tools.kfx_output]]
-version = "2.23.0"
+version = "2.24.0"
 backend = "http:kfx-output"
 specifiers = ["latest"]
 
 [tools.kfx_output."platforms.linux-x64"]
-checksum = "sha256:b45692d2fc481ebe7c10c9c0952a75f6023230951f765c29d7b90ca959af29c7"
+checksum = "sha256:ef20f8cb3a25c7a90beb2acf8b11e972e5aeda37df19185fd6e5942fd1ec6533"
 url = "https://plugins.calibre-ebook.com/272407.zip"
 
 [[tools.kfxgen]]
-version = "5.24.0"
+version = "5.25.0"
 backend = "github:jloutsch/kfxgen"
 specifiers = ["latest"]
 
@@ -56,10 +56,10 @@ specifiers = ["latest"]
 asset_pattern = "kfxgen-plugin-*.zip"
 
 [tools.kfxgen."platforms.linux-x64"]
-checksum = "sha256:d3af9398c8984f6afdd7c8623c2713fb2009ab4af7afd59be045ab2eed9aa5fa"
+checksum = "sha256:5bd84db493e599915606673cfda02d909af013481d19fd6d771dc86ac0347714"
 checksum_source = "mise-versions"
-url = "https://github.com/jloutsch/kfxgen/releases/download/v5.24.0/kfxgen-plugin-5.24.0.zip"
-url_api = "https://api.github.com/repos/jloutsch/kfxgen/releases/assets/733855109"
+url = "https://github.com/jloutsch/kfxgen/releases/download/v5.25.0/kfxgen-plugin-5.25.0.zip"
+url_api = "https://api.github.com/repos/jloutsch/kfxgen/releases/assets/881139505"
 
 [[tools.kp4]]
 version = "4.0.6+fe049a772a61d6ba1e7f4da62f8b70a1"
@@ -74,7 +74,7 @@ checksum = "md5:fe049a772a61d6ba1e7f4da62f8b70a1"
 url = "https://d3mb67z9ki82yk.cloudfront.net/KindlePreviewerSetup.exe"
 
 [[tools.wine]]
-version = "12.0~rc2~trixie-1"
+version = "12.0~rc3~trixie-1"
 backend = "http:wine-staging"
 specifiers = ["latest"]
 
@@ -82,5 +82,5 @@ specifiers = ["latest"]
 format = "raw"
 
 [tools.wine."platforms.linux-x64"]
-checksum = "sha256:38c939e62c85b9eb8ed204f83dc77a4b97ff51eeb1d131f60ca8e6e101b02103"
-url = "https://dl.winehq.org/wine-builds/debian/pool/main/w/wine-staging/winehq-staging_12.0~rc2~trixie-1_amd64.deb"
+checksum = "sha256:1fbfddb7bd1956f83c83a2482c79e1431761ee85f87049c5fa408ab02ad1489d"
+url = "https://dl.winehq.org/wine-builds/debian/pool/main/w/wine-staging/winehq-staging_12.0~rc3~trixie-1_amd64.deb"
