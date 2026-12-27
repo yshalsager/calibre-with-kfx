@@ -30,12 +30,12 @@ url = "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0-x86_64.txz"
 url_api = "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0-x86_64.txz"
 
 [[tools.kfx_input]]
-version = "2.35.0"
+version = "2.36.0"
 backend = "http:kfx-input"
 specifiers = ["latest"]
 
 [tools.kfx_input."platforms.linux-x64"]
-checksum = "sha256:a71af58e1e66f16f303e3ac5e0a1a080a7038a36ae9f1fec115f71ed0f906eab"
+checksum = "sha256:b314bd111ddcc50b52ec727b3cde330950df1ba50c04f3a2ad22c8bae1c25adb"
 url = "https://plugins.calibre-ebook.com/291290.zip"
 
 [[tools.kfx_output]]
